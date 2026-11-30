@@ -232,6 +232,10 @@ export function createNotchBackend({ toast = () => {} } = {}) {
     ancs_set: ({ on }) => { phone.ancs = !!on; syncShare(); return null; },
     cam_set: ({ on }) => { phone.cam = !!on; syncShare(); return null; },
     cam_setup: () => demoQr("Notch-iPhone-Kamera"),
+    // 0.3.7+: Kamera-Karte in der Notch erscheint nur, solange ein iPhone sendet – in der Demo nie
+    cam_sources: () => [],
+    cam_live: () => null,
+    cam_config: () => null,
     iphone_offer: () => { toast("Auf dem iPhone zum Abholen bereitgelegt (Demo)."); return null; },
     autostart_get: () => autostart,
     autostart_set: ({ on }) => { autostart = !!on; return null; },

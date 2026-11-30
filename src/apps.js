@@ -51,7 +51,7 @@ export const APPS = [
     name: "Notch",
     tag: "Dynamic Island für Windows und Mac",
     about:
-      "Eine schwarze Form, bündig an der oberen Bildschirmkante: zugeklappt fast unsichtbar, kompakt bei Musik, Timer, Blutzucker oder Spielstand, aufgeklappt mit der Maus oder wenn eine Datei darübergezogen wird. Sie zeigt, was gerade wichtig ist – und verdrängt nichts. Dazu ein Sprachassistent und der Austausch mit dem iPhone: Dateien und Zwischenablage hin und her, unter Windows auch Anrufe und Nachrichten vom iPhone und das iPhone als Webcam. Dieses Fenster sind ihre Einstellungen.",
+      "Eine schwarze Form, bündig an der oberen Bildschirmkante: zugeklappt fast unsichtbar, kompakt bei Musik, Timer, Blutzucker oder Spielstand, aufgeklappt mit der Maus oder wenn eine Datei darübergezogen wird. Sie zeigt, was gerade wichtig ist – und verdrängt nichts. Dazu ein Sprachassistent und der Austausch mit dem iPhone: Dateien und Zwischenablage hin und her, der Bildschirm des iPhones mit Ton und der Health-Export für Helio, unter Windows auch Anrufe und Nachrichten vom iPhone und das iPhone als Webcam mit bis zu 60 Bildern pro Sekunde. Dieses Fenster sind ihre Einstellungen.",
     try: [
       "Die echte Notch oben in der Mitte: Maus darüberfahren, sie klappt auf (Musik, Blutzucker, Spiel, Ablage, Timer).",
       "Hier unter „Anzeige“ die Rangliste ändern oder „Ausprobieren“ wählen – die Notch oben folgt sofort.",
@@ -66,7 +66,7 @@ export const APPS = [
     accent: "#ffffff",
     os: "Windows 10/11 und macOS 11 oder neuer (Intel und Apple Silicon)",
     warn: "Die Installer sind noch nicht signiert: Windows zeigt SmartScreen („Weitere Informationen“ → „Trotzdem ausführen“), auf dem Mac erscheint beim ersten Start eine Warnung – dann Systemeinstellungen › Datenschutz & Sicherheit › „Dennoch öffnen“.",
-    fallback: { version: "0.3.2", mb: 10.6, url: "https://github.com/NojoMcDybo/notch/releases/latest", mac: { mb: 24.9, url: "https://github.com/NojoMcDybo/notch/releases/latest" } },
+    fallback: { version: "0.3.9", mb: 10.7, url: "https://github.com/NojoMcDybo/notch/releases/latest", mac: { mb: 25.0, url: "https://github.com/NojoMcDybo/notch/releases/latest" } },
   },
   {
     id: "haze",
@@ -154,7 +154,7 @@ export const APPS = [
     name: "Icastico",
     tag: "Notensatz als individuelle Workstation",
     about:
-      "Notensatz zum schnellen Schreiben statt Suchen – für Gesang, Gitarre und Klavier, angelehnt an Finale, aber neu gedacht. Noten wie in Finale (Simple Entry oder Ziffernblock) oder Logic Pro eingeben, Befehlspalette, Piano-Roll unter der Notenschrift, zwei Stimmen pro System, Gitarrentabulatur mit Stimmungen, Liedtext mit mehreren Strophen, Akkordsymbole, Dynamik und Wiederholungen. Seitenaufbau mit A4-Ansicht, Import von MusicXML und MIDI, Export als PDF, MusicXML und MIDI, Wiedergabe mit Instrumentenklängen und eine eigene Bibliothek mit Sammlungen. Open Source unter der GPL-3.0.",
+      "Notensatz zum schnellen Schreiben statt Suchen – für Gesang, Gitarre und Klavier, angelehnt an Finale, aber neu gedacht. Noten wie in Finale (Simple Entry oder Ziffernblock) oder Logic Pro eingeben, jede Taste frei belegbar, Befehlspalette, Piano-Roll unter der Notenschrift, zwei Stimmen pro System, Gitarrentabulatur mit Stimmungen, Liedtext mit mehreren Strophen, Akkordsymbole, Dynamik und Wiederholungen. Seitenaufbau mit A4-Ansicht, Import von MusicXML und MIDI, Export als PDF, MusicXML und MIDI, Wiedergabe mit Instrumentenklängen und eine eigene Bibliothek mit Sammlungen. Open Source unter der GPL-3.0.",
     try: [
       "Strg+N legt eine neue Partitur an: Titel, Instrumente, Tonart, Taktart. Strg+K öffnet die Befehlspalette.",
       "Enter startet die Eingabe: Zifferntasten wählen den Notenwert, C D E F G A H die Töne, 0 eine Pause. F1 zeigt alle Tasten.",
@@ -170,7 +170,47 @@ export const APPS = [
     accent: "#9ac8ff",
     os: "Windows 10/11 und macOS (Apple Silicon)",
     warn: "Die Installer sind noch nicht signiert: Windows zeigt SmartScreen („Weitere Informationen“ → „Trotzdem ausführen“), auf dem Mac öffnet man die App per Rechtsklick → „Öffnen“.",
-    fallback: { version: "0.28.1", mb: 83.5, url: "https://github.com/NojoMcDybo/Icastico/releases/latest", mac: { mb: 83.6, url: "https://github.com/NojoMcDybo/Icastico/releases/latest" } },
+    fallback: { version: "0.30.0", mb: 83.5, url: "https://github.com/NojoMcDybo/Icastico/releases/latest", mac: { mb: 83.6, url: "https://github.com/NojoMcDybo/Icastico/releases/latest" } },
+  },
+  {
+    id: "helio",
+    name: "Helio",
+    tag: "Puls und Health-Analyse auf dem PC",
+    about:
+      "Liest den Live-Puls eines Brustgurts per Bluetooth und Apple Health (über die Notch) und wertet beides auf dem eigenen Rechner aus: Heute mit der letzten Nacht im Vergleich zu deinem üblichen Bereich, Schlaf mit Schlafschuld, Körper, Training mit Belastung und Erholung, Verlauf über Wochen und Monate mit Zusammenhängen und Prognose, Tagesrhythmus und Frühzeichen, wie sie vor einem Infekt auftreten. Nur beschreibend: keine Diagnosen, kein Medizinprodukt.",
+    try: [
+      "„Heute“ zeigt jede Kennzahl der letzten Nacht vor deinem üblichen Bereich der 60 Tage davor.",
+      "Unter „Training“ Belastung und Erholung ansehen; unter „Verlauf“ Langzeit und einzelne Tage, ein Tag lässt sich als krank markieren.",
+      "„Live“ zeigt den Puls des Bands Sekunde für Sekunde mit Zonen und Tagesverlauf.",
+    ],
+    demo: "Alle Werte sind erfunden: eine ausgedachte Person über 400 Tage, ausgewertet von Helios echter Rechenlogik. Keine echten Gesundheitsdaten. Fragen an Claude und das Bluetooth-Band gibt es nur in der installierten App.",
+    repo: "helio",
+    stack: "Tauri 2 · Rust · React · TypeScript",
+    size: [1180, 720],
+    page: "apps/helio/index.html",
+    icon: "assets/icons/helio.png",
+    accent: "#ff5f6d",
+    fallback: { version: "0.15.0", mb: 3.3, url: "https://github.com/NojoMcDybo/helio/releases/latest" },
+  },
+  {
+    id: "gemx",
+    name: "GemX-Vergleich",
+    tag: "Kamera-Tracking gegen Xsens-Anzug prüfen",
+    about:
+      "Vergleicht, wie genau GemX eine Bewegung aus dem Video schätzt, mit der Aufnahme eines Xsens-Inertialanzugs (MVNX). Das Programm findet den gemeinsamen Start, legt beide Skelette übereinander und zeigt den Fehler je Gelenk und Gelenkwinkel über die Zeit, im 3D-Viewer, in Kurven und als Übersicht über viele Aufnahmen. Aufnahmen lassen sich gruppieren und als Tabelle exportieren.",
+    try: [
+      "Eine Aufnahme öffnen: beide Skelette laufen übereinander, die Kurven darunter zeigen Knie- und Hüftwinkel.",
+      "Die Ansichten vergleichen: von der Seite liegt GemX deutlich weiter daneben als von vorne.",
+      "Gruppen wie „Sprünge“ links auswählen, um mehrere Aufnahmen zusammen auszuwerten.",
+    ],
+    demo: "Die Aufnahmen sind erfunden: ausgedachte Bewegungen ohne Video, keine Messdaten echter Personen. Der Vergleich ist mit dem echten Code des Programms gerechnet. Eigene Dateien laden und exportieren geht nur im installierten Programm.",
+    repo: "gemx-vergleich",
+    stack: "Python · NumPy · HTML",
+    size: [1280, 780],
+    page: "apps/gemx/index.html",
+    icon: "assets/icons/gemx.svg",
+    accent: "#4ea1ff",
+    fallback: { version: "2026.11.25.1134", mb: 233.1, url: "https://github.com/NojoMcDybo/gemx-vergleich/releases/latest" },
   },
   {
     id: "english-daily",
