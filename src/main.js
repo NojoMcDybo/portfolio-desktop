@@ -33,7 +33,10 @@ const overlay = createOverlayHost({ toast: (t) => toast(t), onChange: () => pain
 // ---------- Fenster öffnen ----------
 function openApp(app) {
   if (app.overlay) return overlay.show();
+  const fit = app.phone ?? 900;
+  if (S.small && innerHeight > innerWidth && fit > innerWidth && !wm.get(app.id)) toast(`${app.name} ist für breitere Bildschirme gebaut: quer gehalten wird es größer.`);
   return wm.open({
+    fit,
     // Programme mit eigener Fensterleiste (Tauri, rahmenlos) zeichnen sie selbst; Haze (Electron) bekommt hier eine
     key: app.id, title: app.name, mode: app.bar ? "bar" : "app", pad: app.bar ? 80 : 40, icon: app.icon, src: app.page, size: app.size, min: [560, 420], noScale: app.id === "notch",
     bg: app.bg, footer: (w) => appFooter(app, w),
@@ -41,7 +44,7 @@ function openApp(app) {
 }
 function openSite(site, key = "site:" + site.id) {
   wm.open({
-    key, title: site.name, mode: "bar", icon: site.icon, src: site.url, size: site.size, min: [520, 380], sandbox: true,
+    key, title: site.name, mode: "bar", icon: site.icon, src: site.url, size: site.size, min: [520, 380], sandbox: true, fit: 0, // die Seiten passen sich selbst an
     bg: "#101012", footer: () => siteFooter(site),
   });
 }

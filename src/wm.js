@@ -8,6 +8,7 @@ import { S } from "./stage.js";
 const MENUBAR = 30;
 const DOCK_GAP = 104; // so viel Platz unten lassen (Dock + Rand)
 const isSmall = () => S.small;
+const COARSE = matchMedia("(pointer: coarse)");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export function h(tag, cls = "", html = "") {
@@ -106,6 +107,13 @@ export class WM {
     const n = this.wins.size % 6;
     win.x = clamp(Math.round((a.w - win.w) / 2 + (n - 2) * 26), 8, Math.max(8, a.w - win.w - 8));
     win.y = Math.round(a.y + Math.max(8, (a.h - win.h) / 2 + (n - 2) * 20));
+    // Tablet hochkant: Programme füllen den Bildschirm (ein Fenster daneben wäre zu schmal), „Verkleinern“ führt zum Fenster zurück
+    if (spec.src && !spec.noScale && !isSmall() && COARSE.matches && S.h > S.w) {
+      win.prev = { x: win.x, y: win.y, w: win.w, h: win.h };
+      Object.assign(win, this.#maxRect(), { max: true });
+      el.classList.add("max");
+      const z = el.querySelector(".wc .z"); if (z) z.innerHTML = I.restore;
+    }
     this.wins.set(spec.key, win);
     this.layer.append(el);
     this.#apply(win);
@@ -124,8 +132,9 @@ export class WM {
   #observeScale(w) {
     const fit = () => {
       const f = w.frame;
-      if (!isSmall()) { f.removeAttribute("style"); return; }
-      const BW = 900, s = Math.min(1, w.body.clientWidth / BW);
+      // spec.fit: Breite, die das Programm braucht (0 = passt sich selbst an, läuft in voller Gerätebreite)
+      const BW = w.spec.fit ?? 900, s = BW ? Math.min(1, w.body.clientWidth / BW) : 1;
+      if (!isSmall() || s === 1) { f.removeAttribute("style"); return; }
       Object.assign(f.style, { width: BW + "px", height: w.body.clientHeight / s + "px", right: "auto", bottom: "auto", transformOrigin: "0 0", transform: `scale(${s})` });
     };
     new ResizeObserver(fit).observe(w.body);

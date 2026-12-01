@@ -148,6 +148,7 @@ body.booting .wallpaper i { animation-play-state: paused; }
 .wf-id { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
 .wf-id img { width: 20px; height: 20px; border-radius: 6px; flex: none; }
 .wf-id b { font-weight: 650; }
+.wf-inst { font-style: normal; }
 .demo-pill { flex: none; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; background: rgba(117, 184, 255, 0.16); color: #bcdcff; }
 .wf-id span { color: var(--n-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wf-btn { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 10px; color: var(--n-ink); background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px var(--n-line-2); text-decoration: none; white-space: nowrap; font-weight: 600; transition: background 0.2s, transform 0.2s var(--n-ease); }
@@ -209,9 +210,12 @@ body.dragging { cursor: grabbing; }
 #notch-root { position: absolute; inset: 0; z-index: 950; pointer-events: none; }
 .notch-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; pointer-events: none; color-scheme: dark; }
 
+/* Touch: Fenster mit dem Finger ziehen und in der Größe ändern, ohne dass der Browser die Geste übernimmt */
+.win-bar, .rz { touch-action: none; }
+
 /* ================= kleine Bildschirme ================= */
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
   :root { --dock-h: 70px; }
   #icons { display: none; }
   .win { inset: var(--menubar) 0 calc(var(--dock-h) + 20px) 0 !important; width: auto !important; height: auto !important; translate: none !important; border-radius: 0; }
@@ -222,8 +226,18 @@ body.dragging { cursor: grabbing; }
   .rz { display: none; }
   .dk { width: 46px; height: 46px; }
   .dock-bar { gap: 6px; padding: 7px 8px; border-radius: 22px; }
-  .wf-id span, .wf-btn small { display: none; }
+  .wf-id span, .wf-id b, .wf-btn small, .wf-src span, .wf-inst { display: none; } /* schmal: Name und Quellcode nur als Symbol, damit Demo und Info Platz haben */
+  .win-foot { gap: 6px; padding-left: 10px; }
+  .wf-id { flex: none; margin-right: auto; } .wf-id img { display: none; } /* das Symbol steht schon im Dock */
+  .wf-btn { padding: 6px 9px; }
+  #toast { white-space: normal; max-width: calc(100% - 24px); text-align: center; border-radius: 18px; }
   .mb-item[data-menu], .mb-right a, .mb-app { display: none; } /* die Notch sitzt in der Mitte: nur Logo links, Uhr rechts */
+}
+
+/* Handy quer: zu wenig Höhe für Fenster und Dock nebeneinander, das Fenster bedeckt das Dock */
+@media (max-height: 500px) and (pointer: coarse) {
+  .win { bottom: 0 !important; }
+  #windows { z-index: 905; } /* über dem Dock (900), unter der Notch (950) */
 }
 
 @media (prefers-reduced-motion: reduce) {

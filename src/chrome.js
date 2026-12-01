@@ -21,13 +21,13 @@ export function appFooter(app, win) {
   f.innerHTML = `
     <div class="wf-id"><img src="${app.icon}" alt=""><b>${esc(app.name)}</b><em class="demo-pill" title="${esc(app.demo)}">Demo</em><span>${esc(app.tag)}</span></div>
     <button class="wf-btn" data-act="info" type="button">${I.info}<span>Info</span></button>
-    ${pub ? `<a class="wf-btn" href="https://github.com/${OWNER}/${app.repo}" target="_blank" rel="noopener">${I.code}<span>Quellcode</span></a>` : ""}
-    ${installers(app).map((o) => `<a class="wf-btn${o.primary ? " primary" : ""}" data-act="dl" data-os="${o.os}" href="${app.fallback.url}" target="_blank" rel="noopener">${I.download}<span>Installer${o.label ? ` ${o.label}` : ""} <small>v${app.fallback.version}</small></span></a>`).join("")}`;
+    ${pub ? `<a class="wf-btn wf-src" href="https://github.com/${OWNER}/${app.repo}" target="_blank" rel="noopener">${I.code}<span>Quellcode</span></a>` : ""}
+    ${installers(app).map((o) => `<a class="wf-btn${o.primary ? " primary" : ""}" data-act="dl" data-os="${o.os}" href="${app.fallback.url}" target="_blank" rel="noopener">${I.download}<span>${o.label ? `<i class="wf-inst">Installer </i>${o.label}` : "Installer"} <small>v${app.fallback.version}</small></span></a>`).join("")}`;
   release(app).then((r) => {
     for (const dl of f.querySelectorAll('[data-act="dl"]')) {
       const mac = dl.dataset.os === "mac", g = mac ? r.mac : r;
       dl.href = g.url;
-      dl.querySelector("span").innerHTML = `Installer${installers(app).length > 1 ? ` ${mac ? "Mac" : "Windows"}` : ""} <small>v${esc(r.version)} · ${fmtMb(g.mb)}</small>`;
+      dl.querySelector("span").innerHTML = `${installers(app).length > 1 ? `<i class="wf-inst">Installer </i>${mac ? "Mac" : "Windows"}` : "Installer"} <small>v${esc(r.version)} · ${fmtMb(g.mb)}</small>`;
       dl.title = `${app.name} ${r.version} für ${mac ? "den Mac (Apple Silicon)" : "Windows"} herunterladen`;
     }
   });

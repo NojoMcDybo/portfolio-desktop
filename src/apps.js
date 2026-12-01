@@ -7,6 +7,7 @@ export const OWNER = "NojoMcDybo";
 export const APPS = [
   {
     id: "arena",
+    phone: 0, // passt sich selbst an: auf dem Handy in voller Breite
     name: "Arena",
     tag: "Live-Sport, Spielplan, Tabellen, Teams",
     about:
@@ -27,6 +28,7 @@ export const APPS = [
   },
   {
     id: "vantage",
+    phone: 0, // passt sich selbst an: auf dem Handy in voller Breite
     name: "Vantage",
     tag: "Profispiele, eigene Partien, Clips",
     about:
@@ -48,6 +50,7 @@ export const APPS = [
   },
   {
     id: "notch",
+    phone: 560, // Einstellungen: Seitenleiste und Inhalt wie im echten Fenster (560 px)
     name: "Notch",
     tag: "Dynamic Island für Windows und Mac",
     about:
@@ -70,6 +73,7 @@ export const APPS = [
   },
   {
     id: "haze",
+    phone: 0, // Haze hat eine eigene schmale Webansicht
     name: "Haze",
     tag: "Glukose im Blick",
     about:
@@ -91,6 +95,7 @@ export const APPS = [
   },
   {
     id: "streamdock",
+    phone: 0, // passt sich selbst an: auf dem Handy in voller Breite
     name: "Streamdock",
     tag: "Twitch-Player und Chat, frei andockbar",
     about:
@@ -111,6 +116,7 @@ export const APPS = [
   },
   {
     id: "kursbuch",
+    phone: 720, // Breite, die es auf dem Handy braucht (Kursliste und Wochenplan nebeneinander); schmaler wird verkleinert
     name: "Kursbuch",
     tag: "Das Studium aus LearnWeb",
     about:
@@ -131,6 +137,7 @@ export const APPS = [
   },
   {
     id: "folio",
+    phone: 0, // passt sich selbst an: auf dem Handy in voller Breite
     name: "Folio",
     tag: "PDF-Reader und Werkstatt in Glas",
     about:
@@ -151,6 +158,7 @@ export const APPS = [
   },
   {
     id: "icastico",
+    phone: 640, // Breite, die es auf dem Handy braucht (Werkzeugleiste des Notensatzes); schmaler wird verkleinert
     name: "Icastico",
     tag: "Notensatz als individuelle Workstation",
     about:
@@ -174,6 +182,7 @@ export const APPS = [
   },
   {
     id: "helio",
+    phone: 700, // Breite, die es auf dem Handy braucht (darunter liegt die Seitenleiste über dem Inhalt); schmaler wird verkleinert
     name: "Helio",
     tag: "Puls und Health-Analyse auf dem PC",
     about:
@@ -194,6 +203,7 @@ export const APPS = [
   },
   {
     id: "gemx",
+    phone: 0, // passt sich selbst an: auf dem Handy in voller Breite
     name: "GemX-Vergleich",
     tag: "Kamera-Tracking gegen Xsens-Anzug prüfen",
     about:
