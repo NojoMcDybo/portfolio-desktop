@@ -102,6 +102,7 @@ export class WM {
     const f = spec.noScale ? 1 : clamp(S.w / 1600, 1, 1.4);
     win.w = Math.min(sw * f, a.w * 0.84);
     win.h = Math.min(sh * f + (spec.pad ?? 40), a.h * 0.9); // +40: Fußzeile/Leiste
+    win.want = { w: win.w, h: win.h }; // gewünschte Größe: #refit schrumpft nur vorübergehend und kehrt hierher zurück
     const n = this.wins.size % 6;
     win.x = clamp(Math.round((a.w - win.w) / 2 + (n - 2) * 26), 8, Math.max(8, a.w - win.w - 8));
     win.y = Math.round(a.y + Math.max(8, (a.h - win.h) / 2 + (n - 2) * 20));
@@ -156,7 +157,7 @@ export class WM {
       if (w.max) { Object.assign(w, this.#maxRect()); }
       else {
         const a = this.area();
-        w.w = Math.min(w.w, a.w - 8); w.h = Math.min(w.h, a.h);
+        w.w = Math.min(w.want.w, a.w - 8); w.h = Math.min(w.want.h, a.h);
         w.x = clamp(w.x, -(w.w - 140), a.w - 140);
         w.y = clamp(w.y, MENUBAR, Math.max(MENUBAR, S.h - 80));
       }
@@ -239,7 +240,7 @@ export class WM {
   }
 
   /** Lage von außen setzen (z. B. Andocken), ohne Ereignisse auszulösen */
-  setRect(w, r) { Object.assign(w, r); this.#apply(w); }
+  setRect(w, r) { Object.assign(w, r); w.want = { w: w.w, h: w.h }; this.#apply(w); }
 
   #barDrag(w, root) {
     root.addEventListener("pointerdown", (e) => {
@@ -290,6 +291,7 @@ export class WM {
         if (dir.includes("w")) { ww = Math.max(mw, o.w - dx); x = o.x + (o.w - ww); }
         if (dir.includes("n")) { hh = Math.max(mh, o.h - dy); y = o.y + (o.h - hh); }
         Object.assign(w, { x, y: Math.max(MENUBAR, y), w: ww, h: hh });
+        w.want = { w: ww, h: hh };
         this.#apply(w);
         this.#emit("move", w);
       };
