@@ -202,27 +202,6 @@ export const APPS = [
     fallback: { version: "0.15.0", mb: 3.3, url: "https://github.com/NojoMcDybo/helio/releases/latest" },
   },
   {
-    id: "gemx",
-    phone: 0, // passt sich selbst an: auf dem Handy in voller Breite
-    name: "GemX-Vergleich",
-    tag: "Kamera-Tracking gegen Xsens-Anzug prüfen",
-    about:
-      "Vergleicht, wie genau GemX eine Bewegung aus dem Video schätzt, mit der Aufnahme eines Xsens-Inertialanzugs (MVNX). Das Programm findet den gemeinsamen Start, legt beide Skelette übereinander und zeigt den Fehler je Gelenk und Gelenkwinkel über die Zeit, im 3D-Viewer, in Kurven und als Übersicht über viele Aufnahmen. Aufnahmen lassen sich gruppieren und als Tabelle exportieren.",
-    try: [
-      "Eine Aufnahme öffnen: beide Skelette laufen übereinander, die Kurven darunter zeigen Knie- und Hüftwinkel.",
-      "Die Ansichten vergleichen: von der Seite liegt GemX deutlich weiter daneben als von vorne.",
-      "Gruppen wie „Sprünge“ links auswählen, um mehrere Aufnahmen zusammen auszuwerten.",
-    ],
-    demo: "Die Aufnahmen sind erfunden: ausgedachte Bewegungen ohne Video, keine Messdaten echter Personen. Der Vergleich ist mit dem echten Code des Programms gerechnet. Eigene Dateien laden und exportieren geht nur im installierten Programm.",
-    repo: "gemx-vergleich",
-    stack: "Python · NumPy · HTML",
-    size: [1280, 780],
-    page: "apps/gemx/index.html",
-    icon: "assets/icons/gemx.svg",
-    accent: "#4ea1ff",
-    fallback: { version: "2026.11.25.1134", mb: 233.1, url: "https://github.com/NojoMcDybo/gemx-vergleich/releases/latest" },
-  },
-  {
     id: "english-daily",
     name: "English Daily",
     tag: "Englisch üben als Overlay auf dem Desktop",
